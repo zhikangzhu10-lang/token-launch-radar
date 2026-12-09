@@ -1,0 +1,7 @@
+kit/
+kit.tar.gz
+tools/
+out/
+node_modules/
+*.log
+.DS_Store

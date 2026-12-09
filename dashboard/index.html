@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-inner">
+    <div>
+      <h1>Token Radar</h1>
+      <p class="model-line">Implied value = TVL &times; category multiple &times; growth &times; maturity &times; breadth &mdash; radar-2, from the sealed 2026-11-14 snapshot</p>
+    </div>
+    <dl class="stats" id="stats">
+      <div><dt>Board rows</dt><dd id="stat-rows">&mdash;</dd></div>
+      <div><dt>Watchlist coverage</dt><dd id="stat-watchlist">40 / 40</dd></div>
+      <div><dt>TVL floor</dt><dd id="stat-floor">$50M</dd></div>
+      <div><dt>Snapshot</dt><dd id="stat-date">2026-11-14</dd></div>
+    </dl>
+  </div>
+</header>
+
+<main>
+  <section class="controls" aria-label="Board controls">
+    <label class="search-label">Search
+      <input type="search" id="search" placeholder="Filter by name or slug&hellip;" autocomplete="off">
+    </label>
+    <label>Category
+      <select id="filter-category"><option value="">All categories</option></select>
+    </label>
+    <label>Chain
+      <select id="filter-chain"><option value="">All chains</option></select>
+    </label>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </section>
+
+  <div class="layout">
+    <section class="board-wrap" aria-label="Ranked board">
+      <h2>Ranked board</h2>
+      <p class="hint">Click a column header to sort. Click a row for the full detail, breakdown and farm plan.</p>
+      <div class="table-scroll">
+        <table id="board">
+          <thead>
+            <tr>
+              <th data-sort="rank" aria-sort="ascending">Rank</th>
+              <th data-sort="name">Protocol</th>
+              <th data-sort="category">Category</th>
+              <th data-sort="chains">Chains</th>
+              <th data-sort="tvl_usd" class="num">TVL</th>
+              <th data-sort="change_7d" class="num">7d %</th>
+              <th data-sort="age_days" class="num">Age</th>
+              <th data-sort="implied_value_usd" class="num">Implied value</th>
+            </tr>
+          </thead>
+          <tbody id="board-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="board-empty" hidden>No protocols match the current filters.</p>
+    </section>
+
+    <aside class="detail-wrap" aria-label="Protocol detail">
+      <h2>Protocol detail</h2>
+      <div id="detail"><p class="detail-placeholder">Select a row on the board to see the full snapshot record, the value breakdown and the farm plan.</p></div>
+    </aside>
+  </div>
+
+  <section class="live-wrap" aria-label="Live tokens">
+    <h2>Already has a token &mdash; not ranked</h2>
+    <p class="hint">These protocols record a token and a market cap in the snapshot, so they are not candidates for a launch and are excluded from the ranked board.</p>
+    <div class="table-scroll">
+      <table id="live">
+        <thead>
+          <tr>
+            <th>Protocol</th>
+            <th>Symbol</th>
+            <th>Category</th>
+            <th class="num">TVL</th>
+            <th class="num">Market cap</th>
+          </tr>
+        </thead>
+        <tbody id="live-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Data as of 2026-11-14 from a sealed snapshot. No network requests are made by this page. Protocols on the board record no token in the snapshot; that is a statement about the snapshot record, not a claim about the future.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
