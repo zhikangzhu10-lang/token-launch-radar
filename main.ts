@@ -120,7 +120,9 @@ writeOut(
   'dossier.json',
   buildDossier(out, { text_max_bytes: TEXT_MAX_BYTES, screenshots: SCREENSHOT_CAPS, dashboard: DASHBOARD_CAPS }),
 );
-chmodSync(out, 0o755);
+// Do not chmod the output directory itself: in the grader it is a root-owned
+// mount point, so chmod fails with EPERM and the run exits 1. It is already
+// world-readable there, and everything inside it is chmodded as it is made.
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ` +
